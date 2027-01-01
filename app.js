@@ -31,9 +31,9 @@ window.updateClassOptions = function(mediumId, classId) {
     const highClasses = ["৬ষ্ঠ শ্রেণি", "৭ম শ্রেণি", "৮ম শ্রেণি", "৯ম শ্রেণি", "১০ম শ্রেণি"];
 
     classSelect.innerHTML = "";
-    primaryClasses.forEach(c => classSelect.innerHTML += `<option value="${c}">${c}</option>`);
+    primaryClasses.forEach(c => { classSelect.innerHTML += `<option value="${c}">${c}</option>`; });
     if (medium === "বাংলা মিডিয়াম") {
-        highClasses.forEach(c => classSelect.innerHTML += `<option value="${c}">${c}</option>`);
+        highClasses.forEach(c => { classSelect.innerHTML += `<option value="${c}">${c}</option>`; });
     }
 };
 
@@ -68,12 +68,7 @@ window.renderSubjectInputs = function() {
     const container = document.getElementById('dynamic-subjects');
     container.innerHTML = "";
     subjects.forEach((sub) => {
-        container.innerHTML += `
-            <div>
-                <label>${sub}:</label>
-                <input type="number" class="sub-mark-input" data-subject="${sub}" placeholder="নম্বর (০-১০০)">
-            </div>
-        `;
+        container.innerHTML += `<div><label>${sub}:</label><input type="number" class="sub-mark-input" data-subject="${sub}" placeholder="নম্বর (০-১০০)"></div>`;
     });
 };
 
@@ -94,7 +89,7 @@ window.loginUser = async function() {
     const pass = document.getElementById('login-password').value;
     const btn = document.getElementById('login-btn');
     const errBox = document.getElementById('login-error');
-    
+
     if (!email || !pass) {
         errBox.innerText = "ইমেইল এবং পাসওয়ার্ড দিন!";
         return;
@@ -106,14 +101,7 @@ window.loginUser = async function() {
     try {
         await signInWithEmailAndPassword(auth, email, pass);
     } catch (error) {
-        console.error(error);
-        if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
-            errBox.innerText = "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে!";
-        } else if (error.code === 'auth/operation-not-allowed') {
-            errBox.innerText = "Firebase-এ Email/Password লগইন চালু করা নেই!";
-        } else {
-            errBox.innerText = "সমস্যা: " + error.message;
-        }
+        errBox.innerText = "লগইন সমস্যা: " + error.code;
     } finally {
         btn.innerText = "লগইন করুন";
     }
@@ -192,20 +180,7 @@ function renderStudentTable(list) {
     const tbody = document.getElementById('student-table-body');
     tbody.innerHTML = '';
     list.forEach(stu => {
-        tbody.innerHTML += `
-            <tr>
-                <td>${stu.roll}</td>
-                <td><strong>${stu.name}</strong><br><small>পিতা: ${stu.father || '-'}</small></td>
-                <td>${stu.medium}</td>
-                <td>${stu.stuClass} (${stu.group})</td>
-                <td>${stu.phone || '-'}</td>
-                <td class="no-print">
-                    <button class="btn-sm btn-admit" onclick="printAdmitCard('${stu.id}')">প্রবেশপত্র</button>
-                    <button class="btn-sm btn-edit" onclick="editStudent('${stu.id}')">এডিট</button>
-                    <button class="btn-sm btn-danger" onclick="deleteItem('students', '${stu.id}', loadStudents)">মুছুন</button>
-                </td>
-            </tr>
-        `;
+        tbody.innerHTML += `<tr><td>${stu.roll}</td><td><strong>${stu.name}</strong><br><small>পিতা: ${stu.father || '-'}</small></td><td>${stu.medium}</td><td>${stu.stuClass} (${stu.group})</td><td>${stu.phone || '-'}</td><td class="no-print"><button class="btn-sm btn-admit" onclick="printAdmitCard('${stu.id}')">প্রবেশপত্র</button> <button class="btn-sm btn-edit" onclick="editStudent('${stu.id}')">এডিট</button> <button class="btn-sm btn-danger" onclick="deleteItem('students', '${stu.id}', loadStudents)">মুছুন</button></td></tr>`;
     });
 }
 
@@ -233,3 +208,10 @@ window.editStudent = function(id) {
     document.getElementById('stu-group').value = stu.group;
     document.getElementById('stu-phone').value = stu.phone || '';
     document.getElementById('stu-form-title').innerText = "শিক্ষার্থীর তথ্য সংশোধন (এডিট)";
+    document.getElementById('save-stu-btn').innerText = "তথ্য আপডেট করুন";
+};
+
+window.printAdmitCard = function(id) {
+    const stu = allStudents.find(s => s.id === id);
+    if (!stu) return;
+    const win = window.open('', '', 'width=800,height=600');
