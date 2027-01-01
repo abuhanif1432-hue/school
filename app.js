@@ -29,34 +29,21 @@ window.updateClassOptions = function(mediumId, classId) {
     const classSelect = document.getElementById(classId);
     const primaryClasses = ["প্লে", "নার্সারি", "১ম শ্রেণি", "২য় শ্রেণি", "৩য় শ্রেণি", "৪র্থ শ্রেণি", "৫ম শ্রেণি"];
     const highClasses = ["৬ষ্ঠ শ্রেণি", "৭ম শ্রেণি", "৮ম শ্রেণি", "৯ম শ্রেণি", "১০ম শ্রেণি"];
-
     classSelect.innerHTML = "";
-    primaryClasses.forEach(c => { classSelect.innerHTML += `<option value="${c}">${c}</option>`; });
+    primaryClasses.forEach(c => classSelect.innerHTML += `<option value="${c}">${c}</option>`);
     if (medium === "বাংলা মিডিয়াম") {
-        highClasses.forEach(c => { classSelect.innerHTML += `<option value="${c}">${c}</option>`; });
+        highClasses.forEach(c => classSelect.innerHTML += `<option value="${c}">${c}</option>`);
     }
 };
 
 function getSubjectsForClass(medium, stuClass, group) {
-    if (medium === "ইংলিশ মিডিয়াম") {
-        return ["English", "Bengali", "Mathematics", "Science / GK", "Religion"];
-    }
-    if (["প্লে", "নার্সারি", "১ম শ্রেণি", "২য় শ্রেণি"].includes(stuClass)) {
-        return ["বাংলা", "ইংরেজি", "গণিত", "সাধারণ জ্ঞান ও অঙ্কন", "ধর্ম"];
-    }
-    if (["৩য় শ্রেণি", "৪র্থ শ্রেণি", "৫ম শ্রেণি"].includes(stuClass)) {
-        return ["বাংলা", "ইংরেজি", "গণিত", "প্রাথমিক বিজ্ঞান", "বাংলাদেশ ও বিশ্বপরিচয়", "ধর্ম"];
-    }
-    if (["৬ষ্ঠ শ্রেণি", "৭ম শ্রেণি", "৮ম শ্রেণি"].includes(stuClass)) {
-        return ["বাংলা", "ইংরেজি", "গণিত", "বিজ্ঞান", "বাংলাদেশ ও বিশ্বপরিচয়", "আইসিটি", "ধর্ম"];
-    }
-    if (group === "বিজ্ঞান") {
-        return ["বাংলা", "ইংরেজি", "গণিত", "পদার্থবিজ্ঞান", "রসায়ন", "জীববিজ্ঞান / উচ্চতর গণিত", "আইসিটি", "ধর্ম"];
-    } else if (group === "মানবিক") {
-        return ["বাংলা", "ইংরেজি", "গণিত", "ইতিহাস", "ভূগোল ও পরিবেশ", "পৌরনীতি", "আইসিটি", "ধর্ম"];
-    } else {
-        return ["বাংলা", "ইংরেজি", "গণিত", "হিসাববিজ্ঞান", "ফিন্যান্স ও ব্যাংকিং", "ব্যবসায় উদ্যোগ", "আইসিটি", "ধর্ম"];
-    }
+    if (medium === "ইংলিশ মিডিয়াম") return ["English", "Bengali", "Mathematics", "Science / GK", "Religion"];
+    if (["প্লে", "নার্সারি", "১ম শ্রেণি", "২য় শ্রেণি"].includes(stuClass)) return ["বাংলা", "ইংরেজি", "গণিত", "সাধারণ জ্ঞান ও অঙ্কন", "ধর্ম"];
+    if (["৩য় শ্রেণি", "৪র্থ শ্রেণি", "৫ম শ্রেণি"].includes(stuClass)) return ["বাংলা", "ইংরেজি", "গণিত", "প্রাথমিক বিজ্ঞান", "বাংলাদেশ ও বিশ্বপরিচয়", "ধর্ম"];
+    if (["৬ষ্ঠ শ্রেণি", "৭ম শ্রেণি", "৮ম শ্রেণি"].includes(stuClass)) return ["বাংলা", "ইংরেজি", "গণিত", "বিজ্ঞান", "বাংলাদেশ ও বিশ্বপরিচয়", "আইসিটি", "ধর্ম"];
+    if (group === "বিজ্ঞান") return ["বাংলা", "ইংরেজি", "গণিত", "পদার্থবিজ্ঞান", "রসায়ন", "জীববিজ্ঞান / উচ্চতর গণিত", "আইসিটি", "ধর্ম"];
+    if (group === "মানবিক") return ["বাংলা", "ইংরেজি", "গণিত", "ইতিহাস", "ভূগোল ও পরিবেশ", "পৌরনীতি", "আইসিটি", "ধর্ম"];
+    return ["বাংলা", "ইংরেজি", "গণিত", "হিসাববিজ্ঞান", "ফিন্যান্স ও ব্যাংকিং", "ব্যবসায় উদ্যোগ", "আইসিটি", "ধর্ম"];
 }
 
 window.renderSubjectInputs = function() {
@@ -64,11 +51,10 @@ window.renderSubjectInputs = function() {
     const stuClass = document.getElementById('res-class').value;
     const group = document.getElementById('res-group').value;
     const subjects = getSubjectsForClass(medium, stuClass, group);
-
     const container = document.getElementById('dynamic-subjects');
     container.innerHTML = "";
     subjects.forEach((sub) => {
-        container.innerHTML += `<div><label>${sub}:</label><input type="number" class="sub-mark-input" data-subject="${sub}" placeholder="নম্বর (০-১০০)"></div>`;
+        container.innerHTML += `<div><label>${sub}:</label><input type="number" class="sub-mark-input" data-subject="${sub}" placeholder="নম্বর"></div>`;
     });
 };
 
@@ -101,7 +87,8 @@ window.loginUser = async function() {
     try {
         await signInWithEmailAndPassword(auth, email, pass);
     } catch (error) {
-        errBox.innerText = "লগইন সমস্যা: " + error.code;
+        errBox.innerText = "ভুল: " + error.code;
+        alert("লগইন হয়নি: " + error.message);
     } finally {
         btn.innerText = "লগইন করুন";
     }
@@ -135,23 +122,22 @@ window.saveStudent = async function() {
     const group = document.getElementById('stu-group').value;
     const phone = document.getElementById('stu-phone').value;
 
-    if (!name || !roll) return alert("অনুগ্রহ করে নাম এবং রোল নম্বর দিন!");
-
+    if (!name || !roll) return alert("নাম এবং রোল নম্বর দিন!");
     const btn = document.getElementById('save-stu-btn');
     btn.innerText = "সেভ হচ্ছে...";
 
     try {
         if (id) {
             await updateDoc(doc(db, "students", id), { name, father, roll, medium, stuClass, group, phone });
-            alert("শিক্ষার্থীর তথ্য আপডেট হয়েছে!");
+            alert("আপডেট হয়েছে!");
         } else {
             await addDoc(collection(db, "students"), { name, father, roll, medium, stuClass, group, phone, createdAt: Date.now() });
-            alert("নতুন শিক্ষার্থী ক্লাউডে যুক্ত হয়েছে!");
+            alert("শিক্ষার্থী যুক্ত হয়েছে!");
         }
         resetStudentForm();
         await loadStudents();
     } catch (e) {
-        alert("সমস্যা হয়েছে: " + e.message);
+        alert("সমস্যা: " + e.message);
     } finally {
         btn.innerText = "শিক্ষার্থী যুক্ত করুন";
     }
@@ -207,7 +193,7 @@ window.editStudent = function(id) {
     document.getElementById('stu-class').value = stu.stuClass;
     document.getElementById('stu-group').value = stu.group;
     document.getElementById('stu-phone').value = stu.phone || '';
-    document.getElementById('stu-form-title').innerText = "শিক্ষার্থীর তথ্য সংশোধন (এডিট)";
+    document.getElementById('stu-form-title').innerText = "শিক্ষার্থীর তথ্য সংশোধন";
     document.getElementById('save-stu-btn').innerText = "তথ্য আপডেট করুন";
 };
 
