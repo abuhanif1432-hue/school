@@ -1,1 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শ্যারস এডুকেশন সেন্টার এন্ড হাই স্কুল</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- লগইন স্ক্রিন -->
+    <div id="login-screen" class="login-wrapper">
+        <div class="login-card">
+            <h2>শ্যারস এডুকেশন সেন্টার এন্ড হাই স্কুল</h2>
+            <p>ক্লাউড অ্যাডমিন প্যানেল লগইন</p>
+            <input type="email" id="login-email" placeholder="অ্যাডমিন ইমেইল দিন">
+            <input type="password" id="login-password" placeholder="পাসওয়ার্ড দিন">
+            <button type="button" id="login-btn" onclick="loginUser()">লগইন করুন</button>
+            <p id="login-error" style="color: #dc2626; font-weight: bold; margin-top: 12px;"></p>
+        </div>
+    </div>
+
+    <!-- মূল ড্যাশবোর্ড -->
+    <div id="app-container" class="hidden">
+        <nav class="navbar">
+            <div class="nav-brand" id="nav-school-name">শ্যারস এডুকেশন সেন্টার এন্ড হাই স্কুল</div>
+            <div class="nav-links">
+                <button class="nav-btn active" onclick="showTab('dashboard', this)">ড্যাশবোর্ড</button>
+                <button class="nav-btn" onclick="showTab('students', this)">শিক্ষার্থী</button>
+                <button class="nav-btn" onclick="showTab('fees', this)">বেতন ও ফি</button>
+                <button class="nav-btn" onclick="showTab('results', this)">ফলাফল</button>
+                <button class="nav-btn" onclick="showTab('settings', this)">সেটিংস</button>
+                <button class="btn-logout" onclick="logoutUser()">লগআউট</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <!-- ১. ড্যাশবোর্ড -->
+            <div id="dashboard" class="tab-content active">
+                <div class="school-banner">
+                    <h1 id="dash-school-name">শ্যারস এডুকেশন সেন্টার এন্ড হাই স্কুল</h1>
+                    <p id="dash-school-address">স্থাপিত: ২০০০ | আধুনিক ডিজিটাল ক্যাম্পাস</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card blue"><h3>মোট শিক্ষার্থী</h3><p id="total-students">0</p></div>
+                    <div class="stat-card green"><h3>মোট ফি আদায়</h3><p id="total-fees">0 ৳</p></div>
+                    <div class="stat-card purple"><h3>প্রকাশিত ফলাফল</h3><p id="total-results">0</p></div>
+                </div>
+            </div>
+
+            <!-- ২. শিক্ষার্থী ব্যবস্থাপনা -->
+            <div id="students" class="tab-content">
+                <div class="card">
+                    <h3 id="stu-form-title">নতুন শিক্ষার্থী ভর্তি ফরম</h3>
+                    <input type="hidden" id="edit-stu-id">
+                    <div class="form-grid">
+                        <input type="text" id="stu-name" placeholder="শিক্ষার্থীর নাম">
+                        <input type="text" id="stu-father" placeholder="পিতার নাম">
+                        <input type="text" id="stu-roll" placeholder="রোল নম্বর">
+                        <select id="stu-medium" onchange="updateClassOptions('stu-medium', 'stu-class')">
+                            <option value="বাংলা মিডিয়াম">বাংলা মিডিয়াম</option>
+                            <option value="ইংলিশ মিডিয়াম">ইংলিশ মিডিয়াম</option>
+                        </select>
+                        <select id="stu-class">
+                            <option value="প্লে">প্লে</option>
+                            <option value="নার্সারি">নার্সারি</option>
+                            <option value="১ম শ্রেণি">১ম শ্রেণি</option>
+                            <option value="২য় শ্রেণি">২য় শ্রেণি</option>
+                            <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
+                            <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
+                            <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
+                            <option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
+                            <option value="৭ম শ্রেণি">৭ম শ্রেণি</option>
+                            <option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+                            <option value="৯ম শ্রেণি">৯ম শ্রেণি</option>
+                            <option value="১০ম শ্রেণি">১০ম শ্রেণি</option>
+                        </select>
+                        <select id="stu-group">
+                            <option value="সাধারণ">সাধারণ</option>
+                            <option value="বিজ্ঞান">বিজ্ঞান</option>
+                            <option value="মানবিক">মানবিক</option>
+                            <option value="ব্যবসায় শিক্ষা">ব্যবসায় শিক্ষা</option>
+                        </select>
+                        <input type="text" id="stu-phone" placeholder="অভিভাবকের মোবাইল">
+                    </div>
+                    <button id="save-stu-btn" class="btn-primary" onclick="saveStudent()">শিক্ষার্থী যুক্ত করুন</button>
+                </div>
+
+                <div class="card">
+                    <h3>শিক্ষার্থীদের তালিকা</h3>
+                    <div class="filter-bar">
+                        <input type="text" id="search-student" onkeyup="filterStudents()" placeholder="নাম বা রোল দিয়ে খুঁজুন...">
+                        <select id="filter-class" onchange="filterStudents()">
+                            <option value="">সকল শ্রেণি</option>
+                            <option value="প্লে">প্লে</option><option value="নার্সারি">নার্সারি</option>
+                            <option value="১ম শ্রেণি">১ম শ্রেণি</option><option value="২য় শ্রেণি">২য় শ্রেণি</option>
+                            <option value="৩য় শ্রেণি">৩য় শ্রেণি</option><option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
+                            <option value="৫ম শ্রেণি">৫ম শ্রেণি</option><option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
+                            <option value="৭ম শ্রেণি">৭ম শ্রেণি</option><option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+                            <option value="৯ম শ্রেণি">৯ম শ্রেণি</option><option value="১০ম শ্রেণি">১০ম শ্রেণি</option>
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>রোল</th><th>নাম ও পিতা</th><th>মিডিয়াম</th><th>শ্রেণি ও বিভাগ</th><th>মোবাইল</th><th>অ্যাকশন</th></tr></thead>
+                            <tbody id="student-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ৩. বেতন ও ফি -->
+            <div id="fees" class="tab-content">
+                <div class="card">
+                    <h3>বেতন ও ফি আদায়</h3>
+                    <div class="form-grid">
+                        <input type="text" id="fee-roll" placeholder="রোল নম্বর">
+                        <input type="text" id="fee-name" placeholder="শিক্ষার্থীর নাম">
+                        <select id="fee-class">
+                            <option value="প্লে">প্লে</option><option value="নার্সারি">নার্সারি</option>
+                            <option value="১ম শ্রেণি">১ম শ্রেণি</option><option value="২য় শ্রেণি">২য় শ্রেণি</option>
+                            <option value="৩য় শ্রেণি">৩য় শ্রেণি</option><option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
+                            <option value="৫ম শ্রেণি">৫ম শ্রেণি</option><option value="৬ষ্ঠ শ্রেণি">৬ষ্ঠ শ্রেণি</option>
+                            <option value="৭ম শ্রেণি">৭ম শ্রেণি</option><option value="৮ম শ্রেণি">৮ম শ্রেণি</option>
+                            <option value="৯ম শ্রেণি">৯ম শ্রেণি</option><option value="১০ম শ্রেণি">১০ম শ্রেণি</option>
+                        </select>
+                        <select id="fee-type">
+                            <option value="মাসিক বেতন">মাসিক বেতন</option>
+                            <option value="ভর্তি ফি">ভর্তি ফি</option>
+                            <option value="পরীক্ষার ফি">পরীক্ষার ফি</option>
+                            <option value="সেশন চার্জ">সেশন চার্জ</option>
+                        </select>
+                        <input type="number" id="fee-amount" placeholder="টাকার পরিমাণ">
+                    </div>
+                    <button class="btn-primary" onclick="saveFee()">ফি জমা নিন</button>
+                </div>
+                <div class="card">
+                    <h3>ফি আদায়ের ইতিহাস</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>তারিখ</th><th>রোল</th><th>নাম</th><th>শ্রেণি</th><th>বিবরণ</th><th>টাকা</th><th>অ্যাকশন</th></tr></thead>
+                            <tbody id="fee-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ৪. ফলাফল ও মার্কশিট -->
+            <div id="results" class="tab-content">
+                <div class="card">
+                    <h3>নম্বর এন্ট্রি ও ফলাফল প্রকাশ</h3>
+                    <div class="form-grid">
+                        <input type="text" id="res-roll" placeholder="রোল নম্বর">
+                        <input type="text" id="res-name" placeholder="শিক্ষার্থীর নাম">
+                        <select id="res-medium" onchange="updateClassOptions('res-medium', 'res-class'); renderSubjectInputs();">
+                            <option value="বাংলা মিডিয়াম">বাংলা মিডিয়াম</option>
+                            <option value="ইংলিশ মিডিয়াম">ইংলিশ মিডিয়াম</option>
+                        </select>
+                        <select id="res-class" onchange="renderSubjectInputs()">
+                            <option value="প্লে">প্লে</option><option value="নার্সারি">নার্সারি</option>
+                            <option value="১ম শ্রেণি">১ম শ্রেণি</option><option value="২য় শ্রেণি">২য় শ্রেণি</option>
 
