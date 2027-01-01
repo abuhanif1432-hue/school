@@ -1,10 +1,10 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { initializeApp } from "https://gstatic.com";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://gstatic.com";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, query, orderBy } from "https://gstatic.com";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCdpwAsr99LEtr72RkJ7VPnnhJl73U78oI",
-  authDomain: "sharo-web-app.firebaseapp.com",
+  authDomain: "https://firebaseapp.com",
   projectId: "sharo-web-app",
   storageBucket: "sharo-web-app.firebasestorage.app",
   messagingSenderId: "189405247444",
@@ -90,16 +90,30 @@ onAuthStateChanged(auth, (user) => {
 });
 
 window.loginUser = async function() {
-    const email = document.getElementById('login-email').value;
+    const email = document.getElementById('login-email').value.trim();
     const pass = document.getElementById('login-password').value;
     const btn = document.getElementById('login-btn');
+    const errBox = document.getElementById('login-error');
+    
+    if (!email || !pass) {
+        errBox.innerText = "ইমেইল এবং পাসওয়ার্ড দিন!";
+        return;
+    }
+
     btn.innerText = "লগইন হচ্ছে...";
+    errBox.innerText = "";
 
     try {
         await signInWithEmailAndPassword(auth, email, pass);
-        document.getElementById('login-error').innerText = "";
     } catch (error) {
-        document.getElementById('login-error').innerText = "ইমেইল বা পাসওয়ার্ড সঠিক নয়!";
+        console.error(error);
+        if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
+            errBox.innerText = "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে!";
+        } else if (error.code === 'auth/operation-not-allowed') {
+            errBox.innerText = "Firebase-এ Email/Password লগইন চালু করা নেই!";
+        } else {
+            errBox.innerText = "সমস্যা: " + error.message;
+        }
     } finally {
         btn.innerText = "লগইন করুন";
     }
@@ -219,15 +233,3 @@ window.editStudent = function(id) {
     document.getElementById('stu-group').value = stu.group;
     document.getElementById('stu-phone').value = stu.phone || '';
     document.getElementById('stu-form-title').innerText = "শিক্ষার্থীর তথ্য সংশোধন (এডিট)";
-    document.getElementById('save-stu-btn').innerText = "তথ্য আপডেট করুন";
-};
-
-window.printAdmitCard = function(id) {
-    const stu = allStudents.find(s => s.id === id);
-    if (!stu) return;
-    const win = window.open('', '', 'width=800,height=600');
-    win.document.write(`
-        <html><head><title>প্রবেশপত্র - ${stu.name}</title>
-        <style>
-            body { font-family: 'Hind Siliguri', sans-serif; padding: 30px; }
-            .admit-box { border: 3px double #1e3a8a; padding: 25px; border-radius: 10px; }
