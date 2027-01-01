@@ -1,17 +1,14 @@
-
-```javascript
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, setDoc, getDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// এখানে আপনার আগের Firebase প্রজেক্টের (sharo-web-app) আসল firebaseConfig বসান
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT.appspot.com",
-    messagingSenderId: "YOUR_SENDER_ID",
-    appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCdpwAsr99LEtr72RkJ7VPnnhJl73U78oI",
+  authDomain: "sharo-web-app.firebaseapp.com",
+  projectId: "sharo-web-app",
+  storageBucket: "sharo-web-app.firebasestorage.app",
+  messagingSenderId: "189405247444",
+  appId: "1:189405247444:web:642d66dab2c5a7f16c0841"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -27,7 +24,6 @@ let schoolSettings = {
     currentExam: "বার্ষিক পরীক্ষা - ২০২৭"
 };
 
-// মিডিয়াম অনুযায়ী শ্রেণি তালিকা নিয়ন্ত্রণ (ইংলিশ মিডিয়াম প্লে-৫ম, বাংলা প্লে-১০ম)
 window.updateClassOptions = function(mediumId, classId) {
     const medium = document.getElementById(mediumId).value;
     const classSelect = document.getElementById(classId);
@@ -41,7 +37,6 @@ window.updateClassOptions = function(mediumId, classId) {
     }
 };
 
-// শ্রেণি ও বিভাগ অনুযায়ী বিষয় নির্ধারণ
 function getSubjectsForClass(medium, stuClass, group) {
     if (medium === "ইংলিশ মিডিয়াম") {
         return ["English", "Bengali", "Mathematics", "Science / GK", "Religion"];
@@ -55,7 +50,6 @@ function getSubjectsForClass(medium, stuClass, group) {
     if (["৬ষ্ঠ শ্রেণি", "৭ম শ্রেণি", "৮ম শ্রেণি"].includes(stuClass)) {
         return ["বাংলা", "ইংরেজি", "গণিত", "বিজ্ঞান", "বাংলাদেশ ও বিশ্বপরিচয়", "আইসিটি", "ধর্ম"];
     }
-    // ৯ম ও ১০ম শ্রেণি (বিভাগ অনুযায়ী)
     if (group === "বিজ্ঞান") {
         return ["বাংলা", "ইংরেজি", "গণিত", "পদার্থবিজ্ঞান", "রসায়ন", "জীববিজ্ঞান / উচ্চতর গণিত", "আইসিটি", "ধর্ম"];
     } else if (group === "মানবিক") {
@@ -65,7 +59,6 @@ function getSubjectsForClass(medium, stuClass, group) {
     }
 }
 
-// ফলাফল ফরমে স্বয়ংক্রিয়ভাবে বিষয়গুলোর ইনপুট বক্স দেখানো
 window.renderSubjectInputs = function() {
     const medium = document.getElementById('res-medium').value;
     const stuClass = document.getElementById('res-class').value;
@@ -74,7 +67,7 @@ window.renderSubjectInputs = function() {
 
     const container = document.getElementById('dynamic-subjects');
     container.innerHTML = "";
-    subjects.forEach((sub, idx) => {
+    subjects.forEach((sub) => {
         container.innerHTML += `
             <div>
                 <label>${sub}:</label>
@@ -84,7 +77,6 @@ window.renderSubjectInputs = function() {
     });
 };
 
-// লগইন অবস্থা চেক
 onAuthStateChanged(auth, (user) => {
     if (user) {
         document.getElementById('login-screen').classList.add('hidden');
@@ -131,7 +123,6 @@ async function loadAllData() {
     await loadResults();
 }
 
-// ১. শিক্ষার্থী কার্যক্রম
 window.saveStudent = async function() {
     const id = document.getElementById('edit-stu-id').value;
     const name = document.getElementById('stu-name').value;
@@ -228,3 +219,15 @@ window.editStudent = function(id) {
     document.getElementById('stu-group').value = stu.group;
     document.getElementById('stu-phone').value = stu.phone || '';
     document.getElementById('stu-form-title').innerText = "শিক্ষার্থীর তথ্য সংশোধন (এডিট)";
+    document.getElementById('save-stu-btn').innerText = "তথ্য আপডেট করুন";
+};
+
+window.printAdmitCard = function(id) {
+    const stu = allStudents.find(s => s.id === id);
+    if (!stu) return;
+    const win = window.open('', '', 'width=800,height=600');
+    win.document.write(`
+        <html><head><title>প্রবেশপত্র - ${stu.name}</title>
+        <style>
+            body { font-family: 'Hind Siliguri', sans-serif; padding: 30px; }
+            .admit-box { border: 3px double #1e3a8a; padding: 25px; border-radius: 10px; }
